@@ -5,6 +5,7 @@ go 1.27.4
 require (
 	github.com/0xdenny218/stc-go v0.2.0
 	github.com/x2v0/goshell v0.2.0
+	github.com/x2v0/webview-dbg v0.0.0
 )
 
 require (
@@ -33,3 +34,5 @@ require (
 replace github.com/0xdenny218/stc-go => ../../stc-go
 
 replace github.com/x2v0/goshell => ../goshell
+
+replace github.com/x2v0/webview-dbg => ../webview-dbg
