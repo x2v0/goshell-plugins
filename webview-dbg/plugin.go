@@ -3,6 +3,7 @@ package webviewdbg
 import (
 	"context"
 	"log"
+	"net/http"
 	"os"
 
 	stc "github.com/0xdenny218/stc-go"
@@ -56,4 +57,24 @@ func Type(ctx context.Context, pid int, selector, text string) (string, error) {
 // DomTree — JSON of window.__WEBVIEW_DBG__.domTree(depth).
 func DomTree(ctx context.Context, pid int, depth int) (string, error) {
 	return wdbg.DomTree(ctx, pid, depth)
+}
+
+// Handler — /api/devtools/json (webview-dbg Pages через abstract socket).
+func Handler(pidFn func() int) http.HandlerFunc {
+	return wdbg.Handler(pidFn)
+}
+
+// Pages — GET http://127.0.0.1/json через abstract socket @webview_devtools_remote_<pid>.
+func Pages(ctx context.Context, pid int) ([]wdbg.Page, error) {
+	return wdbg.Pages(ctx, pid)
+}
+
+// NormalizeWS — ws://localhost/... -> ws://localhost:9222/...
+func NormalizeWS(ws string) string {
+	return wdbg.NormalizeWS(ws)
+}
+
+// JS — встроенный debug.js (DOM tree, inspect, console.log, fetch, eval).
+func JS() string {
+	return wdbg.JS()
 }
