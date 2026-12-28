@@ -31,3 +31,10 @@ func Component(opts goshellmcp.Options) stc.Component {
 		},
 	}
 }
+
+// Реэкспорт из goshell/pkg/mcp — единая точка входа (плагин).
+type MCP = goshellmcp.MCP
+type Options = goshellmcp.Options
+type Tool = goshellmcp.Tool
+type ToolSpec = goshellmcp.ToolSpec
+type ToolResult = goshellmcp.ToolResult

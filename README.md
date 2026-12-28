@@ -4,7 +4,7 @@
 
 Правило: плагин **использует `import` кубика** `github.com/x2v0/goshell/pkg/<name>` — не переписывает логику.
 
-## Плагины (8)
+## Плагины (9)
 
 | Плагин | Кубик / модуль | Build tag | Что даёт |
 |---|---|---|---|
@@ -16,6 +16,7 @@
 | `events` | `pkg/events` | — | `Bus` (in-process) |
 | `safblob` | `pkg/repository/safblob` | `//go:build rw` | SAF (Unix-сокет, IPC v1) |
 | `webview-dbg` | `github.com/x2v0/webview-dbg` | — | CDP: `Eval`/`HTML`/`Query`/`Click`/`Type`/`DomTree` + `Handler`/`Pages`/`NormalizeWS`/`JS` |
+| `mcp` | `pkg/mcp` | — | ядро MCP (`New`/`Register`/`Handle`) + `ctx.Provide("mcp", m)` — tools — плагины (`Register`) |
 
 ## Использование (deepsick — оркестратор)
 
@@ -29,6 +30,7 @@ import (
     "github.com/x2v0/goshell-plugins/events"
     "github.com/x2v0/goshell-plugins/safblob"
     webviewdbg "github.com/x2v0/goshell-plugins/webview-dbg"
+    "github.com/x2v0/goshell-plugins/mcp"
 )
 
 root.Load(mesh.Component())
@@ -39,6 +41,7 @@ root.Load(fs.Component())
 root.Load(events.Component())
 root.Load(safblob.Component())
 root.Load(webviewdbg.Component())
+root.Load(mcp.Component(opts))  // opts mcp.Options
 ```
 
 ## Сборка
