@@ -4,16 +4,18 @@
 
 Правило: плагин **использует `import` кубика** `github.com/x2v0/goshell/pkg/<name>` — не переписывает логику.
 
-## Плагины
+## Плагины (8)
 
-| Плагин | Кубик (`goshell/pkg`) | Что даёт |
-|---|---|---|
-| `mesh` | `pkg/mesh` (`ygg`) | Yggdrasil-нод |
-| `android` | `pkg/android-api` | 71 метод (JSON-RPC) |
-| `dns` | `pkg/dns` | DoH (1.1.1.1) |
-| `github` | `pkg/repository/github` | GitHub Repository |
-| `fs` | `pkg/repository/fs` | локальная ФС |
-| `events` | `pkg/events` | `Bus` (in-process) |
+| Плагин | Кубик / модуль | Build tag | Что даёт |
+|---|---|---|---|
+| `mesh` | `pkg/mesh` (`ygg`) | — | Yggdrasil-нод |
+| `android` | `pkg/android-api` | — | 71 метод (JSON-RPC) |
+| `dns` | `pkg/dns` | — | DoH (1.1.1.1) |
+| `github` | `pkg/repository/github` | — | GitHub Repository |
+| `fs` | `pkg/repository/fs` | — | локальная ФС |
+| `events` | `pkg/events` | — | `Bus` (in-process) |
+| `safblob` | `pkg/repository/safblob` | `//go:build rw` | SAF (Unix-сокет, IPC v1) |
+| `webview-dbg` | `github.com/x2v0/webview-dbg` | — | CDP: `Eval`/`HTML`/`Query`/`Click`/`Type`/`DomTree` + `Handler`/`Pages`/`NormalizeWS`/`JS` |
 
 ## Использование (deepsick — оркестратор)
 
@@ -25,6 +27,8 @@ import (
     "github.com/x2v0/goshell-plugins/github"
     "github.com/x2v0/goshell-plugins/fs"
     "github.com/x2v0/goshell-plugins/events"
+    "github.com/x2v0/goshell-plugins/safblob"
+    webviewdbg "github.com/x2v0/goshell-plugins/webview-dbg"
 )
 
 root.Load(mesh.Component())
@@ -33,6 +37,8 @@ root.Load(dns.Component())
 root.Load(github.Component())
 root.Load(fs.Component())
 root.Load(events.Component())
+root.Load(safblob.Component())
+root.Load(webviewdbg.Component())
 ```
 
 ## Сборка
@@ -40,4 +46,5 @@ root.Load(events.Component())
 ```bash
 go mod tidy
 go build ./...
+go build -tags rw ./...
 ```
